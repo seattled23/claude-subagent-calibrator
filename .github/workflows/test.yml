@@ -1,0 +1,25 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest -v
+      - name: install.sh is idempotent
+        run: |
+          export CLAUDE_SETTINGS="$RUNNER_TEMP/settings.json"
+          ./install.sh
+          ./install.sh | grep -q "already installed"
+          python3 -c "
+import json,os
+c=json.load(open(os.environ['CLAUDE_SETTINGS']))
+h=[e for e in c['hooks']['PreToolUse'] if e['matcher']=='Agent']
+assert len(h)==1 and len(h[0]['hooks'])==1, c
+print('idempotent OK')"

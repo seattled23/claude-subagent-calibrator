@@ -1,0 +1,20 @@
+{
+  "_comment": "Copy to ~/.claude/calibrator.json. Every key is optional.",
+
+  "tiers": { "low": "haiku", "mid": "sonnet", "high": "opus" },
+
+  "agent_tiers": {
+    "Explore": "low",
+    "statusline-setup": "low",
+    "Plan": "high"
+  },
+
+  "agents_dir": "~/.claude/agents",
+
+  "_patterns_comment": "Python regexes, case-insensitive, matched against description + prompt. Supplying `patterns` replaces all three bands, so list every band you want.",
+  "patterns": {
+    "judgment":  "\\b(audit|review|design|architect|security|root[- ]cause)\\b",
+    "write":     "\\b(implement|write|edit|refactor|fix|create|build)\\b",
+    "discovery": "\\b(find|search|grep|list|locate|where is|inventory)\\b"
+  }
+}
